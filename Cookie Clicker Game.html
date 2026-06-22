@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Retro Clicker Game</title>
+<style>
+body{
+    background:linear-gradient(to bottom,#111,#222);
+    color:white;
+    font-family:Arial,sans-serif;
+    text-align:center;
+}
+h1{
+    color:gold;
+}
+#clickButton{
+    width:180px;
+    height:180px;
+    border-radius:50%;
+    background:orange;
+    border:none;
+    font-size:32px;
+    cursor:pointer;
+    transition:0.2s;
+}
+#clickButton:hover{
+    transform:scale(1.05);
+}
+.shop{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    margin-top:30px;
+}
+.card{
+    width:250px;
+    background:#333;
+    padding:20px;
+    border-radius:15px;
+}
+button.buy{
+    padding:10px;
+    font-size:18px;
+}
+button:disabled{
+    background:gray;
+    cursor:not-allowed;
+}
+</style>
+</head>
+<body>
+
+<h1>🎮 Retro Clicker Game</h1>
+
+<h2>Points: <span id="points">0</span></h2>
+<h3>Click Power: <span id="power">1</span></h3>
+
+<button id="clickButton">CLICK!</button>
+
+<h2>Shop</h2>
+
+<div class="shop">
+
+<div class="card">
+<h2>🤖 Auto Clicker</h2>
+<p>+1 point every second</p>
+<p>Cost: <span id="autoCost">50</span></p>
+<button class="buy" id="buyAuto">Buy</button>
+</div>
+
+<div class="card">
+<h2>⚡ Multiplier</h2>
+<p>+1 click power</p>
+<p>Cost: <span id="multiCost">100</span></p>
+<button class="buy" id="buyMulti">Buy</button>
+</div>
+
+</div>
+
+<script>
+let points = 0;
+let clickPower = 1;
+let autoClickers = 0;
+
+let autoCost = 50;
+let multiCost = 100;
+
+function updateScreen(){
+    document.getElementById("points").innerText = points;
+    document.getElementById("power").innerText = clickPower;
+    document.getElementById("autoCost").innerText = autoCost;
+    document.getElementById("multiCost").innerText = multiCost;
+
+    document.getElementById("buyAuto").disabled = points < autoCost;
+    document.getElementById("buyMulti").disabled = points < multiCost;
+}
+
+document.getElementById("clickButton").onclick = function(){
+    points += clickPower;
+    updateScreen();
+}
+
+document.getElementById("buyAuto").onclick = function(){
+    if(points >= autoCost){
+        points -= autoCost;
+        autoClickers++;
+        autoCost = Math.floor(autoCost * 1.5);
+        updateScreen();
+    }
+}
+
+document.getElementById("buyMulti").onclick = function(){
+    if(points >= multiCost){
+        points -= multiCost;
+        clickPower++;
+        multiCost = Math.floor(multiCost * 1.8);
+        updateScreen();
+    }
+}
+
+setInterval(function(){
+    points += autoClickers;
+    updateScreen();
+},1000);
+
+updateScreen();
+</script>
+
+</body>
+</html>
